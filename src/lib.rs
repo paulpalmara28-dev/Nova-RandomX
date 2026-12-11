@@ -1,4 +1,4 @@
-//! # DEEPHASH
+//! # NOVA
 //!
 //! Motor de proof-of-work **RandomX v1** implementado íntegramente en Rust, sin
 //! dependencias de C/C++ en tiempo de compilación ni de ejecución.
@@ -13,7 +13,7 @@
 //! ## Ejemplo
 //!
 //! ```no_run
-//! use deephash::{Engine, Mode};
+//! use nova::{Engine, Mode};
 //!
 //! # fn main() -> Result<(), Box<dyn std::error::Error>> {
 //! // Un `Engine` puede compartirse entre hilos; cada hilo usa su propio `Vm`.

@@ -24,7 +24,7 @@ fn main() -> Result<(), String> {
         return Err("Cantidad fuera de rango".into());
     }
 
-    println!("===== DEEPHASH PARALLEL DATASET =====");
+    println!("===== NOVA PARALLEL DATASET =====");
     println!("Líneas: {count}");
 
     let start = Instant::now();

@@ -4,7 +4,7 @@ Every number on this page came from a measurement that was executed. Where a
 figure is inherited from an earlier internal campaign rather than re-run for this
 repository, it says so explicitly.
 
-## What DEEPHASH does not do
+## What NOVA does not do
 
 **It does not beat the reference implementation.** Under matched conditions the
 two are at parity within measurement noise. The three independent series below
@@ -30,15 +30,15 @@ Results from the two machines are **not** comparable and are never mixed.
 - Only complete digests are counted.
 - Runs alternate between engines; a discarded warm-up pair precedes each series.
 - Security flags matched: the reference is measured with `SECURE` enabled, which
-  is the setting that makes it use W^X like DEEPHASH does.
+  is the setting that makes it use W^X like NOVA does.
 
-`DEEPHASH` was built with `rustc 1.100.1`, `--release`, `-C target-cpu=native`.
+`NOVA` was built with `rustc 1.100.1`, `--release`, `-C target-cpu=native`.
 
 ## Results (`ryzen`, 6 workers)
 
 Three independent series, each with a discarded warm-up:
 
-| Series | DEEPHASH (median H/s) | Reference (median H/s) | Ratio |
+| Series | NOVA (median H/s) | Reference (median H/s) | Ratio |
 |---|---:|---:|---:|
 | A — 5 pairs × 2 samples | 933.5 (MAD 29.2) | 928.3 (MAD 17.5) | **100.6 %** |
 | D — 6 pairs × 1 sample | 883.7 (MAD 24.9) | 903.1 (MAD 14.6) | **97.8 %** |
@@ -70,8 +70,8 @@ giving it an 8.59 % advantage for free.
 | Confounder | Effect | Evidence |
 |---|---|---|
 | Reference measured with `SECURE` off | inflated the reference by ~8.6 % | table above |
-| DEEPHASH measured with an older build | understated DEEPHASH by ~14 % | 113.9 / 113.8 / 114.3 % across three rounds |
-| Dataset base misaligned (Linux only) | cost DEEPHASH 21–26 % | see below |
+| NOVA measured with an older build | understated NOVA by ~14 % | 113.9 / 113.8 / 114.3 % across three rounds |
+| Dataset base misaligned (Linux only) | cost NOVA 21–26 % | see below |
 
 An earlier measurement of 74.9 % was the combination of the last two: an older
 binary against a reference running RWX. With both corrected the same machine
@@ -85,8 +85,8 @@ repository:
 
 - Paired A/B of the allocator, 4 workers, 8 pairs: **+25.86 %** (95 % CI
   +22.59 to +28.35), 8/8 pairs positive.
-- Factorial 2×2 crossing engine (`deephash` / `official`) with dataset owner
-  (`deephash` / `official`), 8 pairs per cell: with the **same dataset address**
+- Factorial 2×2 crossing engine (`nova` / `official`) with dataset owner
+  (`nova` / `official`), 8 pairs per cell: with the **same dataset address**
   the official is only **3.94 %** faster (95 % CI 3.06 – 6.62). With its own
   dataset, 4.25 %.
 

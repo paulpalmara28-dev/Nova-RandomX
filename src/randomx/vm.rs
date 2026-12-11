@@ -204,6 +204,6 @@ mod entropy_reference_tests {
         assert_eq!(config.dataset_offset, 11_684_224);
         assert_eq!(config.e_masks, [0x34000000001d453b, 0x3e0000000027c150]);
 
-        println!("DEEPHASH VM INIT: 16/16 valores coincidentes");
+        println!("NOVA VM INIT: 16/16 valores coincidentes");
     }
 }

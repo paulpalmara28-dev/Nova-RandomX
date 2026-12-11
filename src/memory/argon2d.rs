@@ -1,4 +1,4 @@
-// DEEPHASH — Primitivas Argon2d / BlaMka
+// NOVA — Primitivas Argon2d / BlaMka
 
 #[inline(always)]
 fn blamka(a: u64, b: u64) -> u64 {
@@ -225,7 +225,7 @@ mod official_fill_block_tests {
     }
 }
 
-// DEEPHASH — Direccionamiento de memoria Argon2d
+// NOVA — Direccionamiento de memoria Argon2d
 
 #[derive(Clone, Copy, Debug)]
 pub struct Argon2Position {

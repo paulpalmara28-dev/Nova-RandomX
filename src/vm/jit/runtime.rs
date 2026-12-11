@@ -1,4 +1,4 @@
-use super::DeephashJit;
+use super::NovaJit;
 use super::blocks::{BlockMap, build_block_map};
 
 use crate::vm::compiler::CompiledInstruction;
@@ -17,7 +17,7 @@ enum NativeBlock {
 
 pub struct JitRuntime {
     // Mantiene viva la memoria ejecutable de Cranelift.
-    _jit: DeephashJit,
+    _jit: NovaJit,
     map: BlockMap,
     functions: Vec<NativeBlock>,
     source_instructions: Vec<VmInstruction>,
@@ -25,17 +25,17 @@ pub struct JitRuntime {
 
 impl JitRuntime {
     pub fn new(compiled: &[CompiledInstruction]) -> Result<Self, String> {
-        let profile = std::env::var("DEEPHASH_JIT_PROFILE").as_deref() == Ok("1");
+        let profile = std::env::var("NOVA_JIT_PROFILE").as_deref() == Ok("1");
         let total_start = std::time::Instant::now();
 
         let map_start = std::time::Instant::now();
         let map = build_block_map(compiled);
         let map_ms = map_start.elapsed().as_secs_f64() * 1000.0;
         let init_start = std::time::Instant::now();
-        let mut jit = DeephashJit::new()?;
+        let mut jit = NovaJit::new()?;
         let init_ms = init_start.elapsed().as_secs_f64() * 1000.0;
         let compile_start = std::time::Instant::now();
-        let group_size = match std::env::var("DEEPHASH_JIT_GROUP")
+        let group_size = match std::env::var("NOVA_JIT_GROUP")
             .unwrap_or_else(|_| "1".into())
             .as_str()
         {
@@ -48,7 +48,7 @@ impl JitRuntime {
             "64" => 64usize,
             "128" => 128usize,
             "256" => 256usize,
-            other => return Err(format!("DEEPHASH_JIT_GROUP no válido: {other}")),
+            other => return Err(format!("NOVA_JIT_GROUP no válido: {other}")),
         };
 
         let mut ids = Vec::with_capacity(map.blocks.len());

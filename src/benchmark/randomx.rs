@@ -61,7 +61,7 @@ impl Options {
             self.samples,
             shared_bytes,
         );
-        if std::env::var_os("DEEPHASH_PERF_WAIT").is_some() {
+        if std::env::var_os("NOVA_PERF_WAIT").is_some() {
             println!("PERF_READY pid={}", std::process::id());
             std::thread::sleep(std::time::Duration::from_secs(15));
         }

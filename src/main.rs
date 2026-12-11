@@ -1,15 +1,15 @@
-//! CLI de DEEPHASH: cálculo de digests, verificación del vector oficial y
+//! CLI de NOVA: cálculo de digests, verificación del vector oficial y
 //! benchmark local.
 //!
 //! ```text
-//! deephash hash  [--key K] [--input TEXTO | --hex HEX] [--light] [--mode M]
-//! deephash bench [--key K] [--threads N] [--count N] [--samples N] [--light] [--mode M]
-//! deephash vector
+//! nova hash  [--key K] [--input TEXTO | --hex HEX] [--light] [--mode M]
+//! nova bench [--key K] [--threads N] [--count N] [--samples N] [--light] [--mode M]
+//! nova vector
 //! ```
 //!
 //! `--mode` acepta `interpreter`, `hybrid` (por defecto) o `full`.
 
-use deephash::{Engine, Mode};
+use nova::{Engine, Mode};
 use std::time::Instant;
 
 const OFFICIAL_VECTOR: &str = "639183aae1bf4c9a35884cb46b09cad9175f04efd7684e7262a0ac1c2f0b4e3f";
@@ -37,10 +37,10 @@ fn run(args: &[String]) -> Result<(), String> {
 }
 
 fn print_help() {
-    println!("DEEPHASH {}", env!("CARGO_PKG_VERSION"));
-    println!("  deephash hash   [--key K] [--input T | --hex H] [--light] [--mode M]");
-    println!("  deephash bench  [--key K] [--threads N] [--count N] [--samples N] [--light] [--mode M]");
-    println!("  deephash vector");
+    println!("NOVA {}", env!("CARGO_PKG_VERSION"));
+    println!("  nova hash   [--key K] [--input T | --hex H] [--light] [--mode M]");
+    println!("  nova bench  [--key K] [--threads N] [--count N] [--samples N] [--light] [--mode M]");
+    println!("  nova vector");
     println!("modos: interpreter | hybrid (defecto) | full");
 }
 

@@ -76,11 +76,11 @@ impl LightDatasetV1 {
 }
 
 pub(crate) fn native_dataset_requested() -> Result<bool, String> {
-    match std::env::var("DEEPHASH_DATASET_MODE") {
+    match std::env::var("NOVA_DATASET_MODE") {
         Err(std::env::VarError::NotPresent) => Ok(true),
         Ok(mode) if mode == "interpreter" => Ok(false),
         Ok(mode) if mode == "native" => Ok(true),
-        _ => Err("DEEPHASH_DATASET_MODE debe ser interpreter o native".into()),
+        _ => Err("NOVA_DATASET_MODE debe ser interpreter o native".into()),
     }
 }
 

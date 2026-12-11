@@ -1,4 +1,4 @@
-//! API pública de DEEPHASH.
+//! API pública de NOVA.
 //!
 //! Este módulo es la única superficie estable del crate. Los módulos internos
 //! (`crypto`, `memory`, `vm`, `randomx`, `superscalar`) no forman parte de la

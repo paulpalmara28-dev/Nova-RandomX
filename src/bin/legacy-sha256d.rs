@@ -36,7 +36,7 @@ fn meets_target(hash: &[u8; 32], leading_zero_bits: u32) -> bool {
 
 fn main() {
     println!("==================================");
-    println!("       DEEPHASH ENGINE v0.1");
+    println!("       NOVA ENGINE v0.1");
     println!("==================================");
     println!("Algorithm: SHA-256d (test engine)");
     println!("Hardware: Intel Core i5-10500");

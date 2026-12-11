@@ -26,11 +26,11 @@ pub(crate) enum ExecutionMode {
 
 impl ExecutionMode {
     pub(crate) fn jit_from_env() -> Result<Self, String> {
-        match std::env::var("DEEPHASH_JIT_MODE") {
+        match std::env::var("NOVA_JIT_MODE") {
             Err(std::env::VarError::NotPresent) => Ok(Self::Hybrid),
             Ok(mode) if mode == "hybrid" => Ok(Self::Hybrid),
             Ok(mode) if mode == "full" => Ok(Self::Full),
-            _ => Err("DEEPHASH_JIT_MODE debe ser hybrid o full".into()),
+            _ => Err("NOVA_JIT_MODE debe ser hybrid o full".into()),
         }
     }
 
@@ -83,16 +83,16 @@ where
     let mut seed = initialize_scratchpad_with_state_v1(initial_seed, scratchpad)?;
     let mut rounding_mode = 0u32;
     let mut final_registers = RegisterFile::new();
-    let timing = std::env::var("DEEPHASH_JIT_TIMING").as_deref() == Ok("1");
+    let timing = std::env::var("NOVA_JIT_TIMING").as_deref() == Ok("1");
     let full_dataset = full_dataset.filter(|_| {
-        mode == ExecutionMode::Full && std::env::var("DEEPHASH_JIT_RUST_LOOP").as_deref() != Ok("1")
+        mode == ExecutionMode::Full && std::env::var("NOVA_JIT_RUST_LOOP").as_deref() != Ok("1")
     });
 
     for index in 0..RANDOMX_V1_PROGRAM_COUNT {
         let program = generate_program_v1(&seed)?;
         let mut registers = RegisterFile::new();
 
-        if index == 0 && std::env::var("DEEPHASH_TRACE").as_deref() == Ok("1") {
+        if index == 0 && std::env::var("NOVA_TRACE").as_deref() == Ok("1") {
             for (i, value) in program.entropy.iter().enumerate() {
                 eprintln!("RUST_ENTROPY_{i}={value:016x}");
             }
@@ -100,7 +100,7 @@ where
 
         let config = initialize_vm(&program.entropy, &mut registers);
 
-        if index == 0 && std::env::var("DEEPHASH_TRACE").as_deref() == Ok("1") {
+        if index == 0 && std::env::var("NOVA_TRACE").as_deref() == Ok("1") {
             eprintln!("RUST_CONFIG_MA={}", config.ma);
             eprintln!("RUST_CONFIG_MX={}", config.mx);
             eprintln!("RUST_CONFIG_READ={:?}", config.read_regs);
@@ -228,7 +228,7 @@ mod chain_integration_tests {
     }
 }
 
-// DEEPHASH — Comparación de cadena completa: intérprete vs JIT.
+// NOVA — Comparación de cadena completa: intérprete vs JIT.
 #[cfg(test)]
 mod jit_chain_differential_tests {
     use super::*;
@@ -286,13 +286,13 @@ mod jit_chain_differential_tests {
             "Diferencia en scratchpad"
         );
 
-        println!("DEEPHASH JIT: 8 programas equivalentes");
-        println!("DEEPHASH JIT: 16384 iteraciones equivalentes");
-        println!("DEEPHASH JIT: registros, FPU y scratchpad OK");
+        println!("NOVA JIT: 8 programas equivalentes");
+        println!("NOVA JIT: 16384 iteraciones equivalentes");
+        println!("NOVA JIT: registros, FPU y scratchpad OK");
     }
 }
 
-// DEEPHASH — Benchmark comparativo de cadena RandomX V1.
+// NOVA — Benchmark comparativo de cadena RandomX V1.
 #[cfg(test)]
 mod jit_chain_benchmark_tests {
     use super::*;
@@ -327,7 +327,7 @@ mod jit_chain_benchmark_tests {
 
         let speedup = interpreter_time.as_secs_f64() / jit_time.as_secs_f64();
 
-        println!("\n========== DEEPHASH BENCHMARK ==========");
+        println!("\n========== NOVA BENCHMARK ==========");
         println!("CPU: ejecución de una cadena RandomX V1");
         println!("Programas: 8");
         println!("Iteraciones: 16384");

@@ -1,17 +1,17 @@
-# DEEPHASH
+# Nova — RandomX v1 in pure Rust
 
 An independent implementation of the **RandomX v1** proof-of-work algorithm in
 pure Rust, with no C or C++ build or runtime dependency.
 
-DEEPHASH targets the same consensus function that Monero mainnet uses today
+NOVA targets the same consensus function that Monero mainnet uses today
 (RandomX v1; RandomX v2 is **not** implemented). It provides both the full-memory
 and light modes, two JIT backends, and a small library API.
 
 > **Read this before using it.**
-> DEEPHASH is an **experimental** engine. It is correct against the reference on
+> NOVA is an **experimental** engine. It is correct against the reference on
 > x86-64, and it is **not faster** than the reference implementation. If you need
 > production RandomX, use the [official implementation](https://github.com/tevador/RandomX).
-> DEEPHASH is published as a worked example of an independently written engine and
+> NOVA is published as a worked example of an independently written engine and
 > of the measurement campaign that validated it.
 
 ---
@@ -39,12 +39,12 @@ Rust 1.100.1, 6 worker threads, `-C target-cpu=native`.
 | Claim | Result | How |
 |---|---|---|
 | Cryptographic correctness | **29,976 digests** byte-identical to the reference | Differential replay of identical nonce ranges, compared as raw bytes |
-| Official test vectors | Pass (key `000` and key `001`) | `cargo test`, plus `deephash vector` |
+| Official test vectors | Pass (key `000` and key `001`) | `cargo test`, plus `nova vector` |
 | Test suite | **251 passed, 0 failed, 13 ignored** | `cargo test --release` |
 | Throughput vs reference | **~98 %** (three series: 96.5 %, 97.8 %, 100.6 %) | Alternating paired runs, security flags matched |
 | Cost of W^X in the reference | **8.59 %** | Reference measured with `SECURE` on and off |
 
-**DEEPHASH does not beat RandomX.** The three independent series bracket parity
+**NOVA does not beat RandomX.** The three independent series bracket parity
 and none establishes superiority. See [BENCHMARKS.md](BENCHMARKS.md) for the raw
 protocol, the variance, and the confounders that were removed (a mismatched
 `SECURE` flag and a slower build accounted for most of an apparent 25 % gap in
@@ -68,22 +68,22 @@ libraries.
 
 ```bash
 # Official test vector through the 256 MiB cache
-deephash vector
+nova vector
 
 # One hash, full dataset
-deephash hash --input "This is a test"
+nova hash --input "This is a test"
 
 # Light mode, interpreter
-deephash hash --light --mode interpreter --input "This is a test"
+nova hash --light --mode interpreter --input "This is a test"
 
 # Local throughput
-deephash bench --threads 6 --count 4096 --samples 3
+nova bench --threads 6 --count 4096 --samples 3
 ```
 
 ### Library
 
 ```rust
-use deephash::{Engine, Mode};
+use nova::{Engine, Mode};
 
 let engine = Engine::full(b"test key 000", 6)?;   // ~2.18 GB resident
 let mut vm = engine.vm(Mode::Hybrid)?;            // one VM per thread

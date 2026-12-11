@@ -16,23 +16,23 @@ use crate::vm::instruction::VmInstruction;
 use crate::vm::opcodes::decode_opcode;
 use crate::vm::registers::RegisterFile;
 
-pub struct DeephashJit {
+pub struct NovaJit {
     module: ManuallyDrop<JITModule>,
     context: Context,
     builder_context: FunctionBuilderContext,
     next_function_id: usize,
 }
 
-impl Drop for DeephashJit {
+impl Drop for NovaJit {
     fn drop(&mut self) {
         // JIT callers borrow the owner or keep it alive while using raw function pointers.
         unsafe { ManuallyDrop::take(&mut self.module).free_memory() }
     }
 }
 
-impl DeephashJit {
+impl NovaJit {
     pub fn new() -> Result<Self, String> {
-        let opt_level = std::env::var("DEEPHASH_JIT_OPT").unwrap_or_else(|_| "none".to_string());
+        let opt_level = std::env::var("NOVA_JIT_OPT").unwrap_or_else(|_| "none".to_string());
 
         if !matches!(opt_level.as_str(), "none" | "speed" | "speed_and_size") {
             return Err(format!("Nivel JIT no válido: {opt_level}"));
@@ -94,7 +94,7 @@ impl DeephashJit {
         let ir_ms = phase_start.elapsed().as_secs_f64() * 1000.0;
         let declare_start = std::time::Instant::now();
 
-        let function_name = format!("deephash_jit_integer_sequence_{}", self.next_function_id);
+        let function_name = format!("nova_jit_integer_sequence_{}", self.next_function_id);
         self.next_function_id += 1;
 
         let function_id = self
@@ -111,7 +111,7 @@ impl DeephashJit {
 
         let define_ms = define_start.elapsed().as_secs_f64() * 1000.0;
 
-        if std::env::var("DEEPHASH_JIT_PHASE").as_deref() == Ok("1") {
+        if std::env::var("NOVA_JIT_PHASE").as_deref() == Ok("1") {
             eprintln!(
                 "JIT_PHASE instructions={} ir_ms={:.6} declare_ms={:.6} define_ms={:.6}",
                 instructions.len(),
@@ -188,7 +188,7 @@ impl DeephashJit {
         let ir_ms = phase_start.elapsed().as_secs_f64() * 1000.0;
         let declare_start = std::time::Instant::now();
 
-        let function_name = format!("deephash_jit_mixed_sequence_{}", self.next_function_id);
+        let function_name = format!("nova_jit_mixed_sequence_{}", self.next_function_id);
         self.next_function_id += 1;
 
         let function_id = self
@@ -205,7 +205,7 @@ impl DeephashJit {
 
         let define_ms = define_start.elapsed().as_secs_f64() * 1000.0;
 
-        if std::env::var("DEEPHASH_JIT_PHASE").as_deref() == Ok("1") {
+        if std::env::var("NOVA_JIT_PHASE").as_deref() == Ok("1") {
             eprintln!(
                 "JIT_PHASE instructions={} ir_ms={:.6} declare_ms={:.6} define_ms={:.6}",
                 instructions.len(),
@@ -272,7 +272,7 @@ impl DeephashJit {
             builder.finalize(frontend_config);
         }
 
-        let function_name = format!("deephash_jit_iadd_m_test_{}", self.next_function_id);
+        let function_name = format!("nova_jit_iadd_m_test_{}", self.next_function_id);
         self.next_function_id += 1;
 
         let function_id = self
@@ -335,7 +335,7 @@ impl DeephashJit {
 
         let function_id = self
             .module
-            .declare_function("deephash_jit_iadd", Linkage::Local, &context.func.signature)
+            .declare_function("nova_jit_iadd", Linkage::Local, &context.func.signature)
             .map_err(|e| e.to_string())?;
 
         self.module
@@ -403,7 +403,7 @@ mod tests {
 
             execute_memory_instruction(&mut expected, instruction, &scratchpad).unwrap();
 
-            let mut jit = DeephashJit::new().unwrap();
+            let mut jit = NovaJit::new().unwrap();
 
             let pointer = jit.compile_iadd_m_test(instruction).unwrap();
 
@@ -483,7 +483,7 @@ mod tests {
 
             execute_memory_instruction(&mut expected, instruction, &scratchpad).unwrap();
 
-            let mut jit = DeephashJit::new().unwrap();
+            let mut jit = NovaJit::new().unwrap();
 
             let pointer = jit.compile_iadd_m_test(instruction).unwrap();
 
@@ -491,7 +491,7 @@ mod tests {
             // La función JIT recibe dos punteros válidos.
             // El scratchpad tiene 2 MiB y el cálculo de
             // dirección se enmascara a un rango válido.
-            // DeephashJit permanece vivo durante la llamada.
+            // NovaJit permanece vivo durante la llamada.
             let execute: NativeFunction = unsafe { std::mem::transmute(pointer) };
 
             execute(&mut actual, scratchpad.as_bytes().as_ptr());
@@ -510,7 +510,7 @@ mod tests {
 
     #[test]
     fn jit_iadd_matches_rust() {
-        let mut jit = DeephashJit::new().unwrap();
+        let mut jit = NovaJit::new().unwrap();
         let function = jit.compile_iadd().unwrap();
 
         let mut registers = RegisterFile::new();
@@ -582,7 +582,7 @@ mod integer_differential_tests {
             execute_integer_instruction(&mut expected, instruction).unwrap();
         }
 
-        let mut jit = DeephashJit::new().unwrap();
+        let mut jit = NovaJit::new().unwrap();
 
         let id = jit.compile_integer_sequence(&instructions).unwrap();
         let function = jit.finalize_integer_sequences(&[id]).unwrap()[0];
@@ -639,7 +639,7 @@ mod jit_stress_tests {
             });
         }
 
-        let mut jit = DeephashJit::new().unwrap();
+        let mut jit = NovaJit::new().unwrap();
         let id = jit.compile_integer_sequence(&instructions).unwrap();
         let function = jit.finalize_integer_sequences(&[id]).unwrap()[0];
 
@@ -669,7 +669,7 @@ mod jit_stress_tests {
         }
 
         println!(
-            "DEEPHASH JIT: 10,000 casos x 128 instrucciones = 1,280,000 ejecuciones verificadas"
+            "NOVA JIT: 10,000 casos x 128 instrucciones = 1,280,000 ejecuciones verificadas"
         );
     }
 }
@@ -706,7 +706,7 @@ mod jit_rotation_tests {
             });
         }
 
-        let mut jit = DeephashJit::new().unwrap();
+        let mut jit = NovaJit::new().unwrap();
         let id = jit.compile_integer_sequence(&instructions).unwrap();
         let function = jit.finalize_integer_sequences(&[id]).unwrap()[0];
 
@@ -769,7 +769,7 @@ mod jit_mulhi_tests {
             });
         }
 
-        let mut jit = DeephashJit::new().unwrap();
+        let mut jit = NovaJit::new().unwrap();
         let id = jit.compile_integer_sequence(&instructions).unwrap();
         let function = jit.finalize_integer_sequences(&[id]).unwrap()[0];
 
@@ -833,7 +833,7 @@ mod jit_rcp_tests {
             })
             .collect();
 
-        let mut jit = DeephashJit::new().unwrap();
+        let mut jit = NovaJit::new().unwrap();
         let id = jit.compile_integer_sequence(&instructions).unwrap();
         let function = jit.finalize_integer_sequences(&[id]).unwrap()[0];
 
@@ -874,7 +874,7 @@ mod jit_multiblock_tests {
 
     #[test]
     fn jit_compiles_multiple_blocks() {
-        let mut jit = DeephashJit::new().unwrap();
+        let mut jit = NovaJit::new().unwrap();
 
         let block1 = [VmInstruction {
             opcode: 0,

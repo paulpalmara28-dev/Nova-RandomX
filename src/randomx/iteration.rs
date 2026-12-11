@@ -161,7 +161,7 @@ mod tests {
     }
 }
 
-// DEEPHASH v0.78 — Finalización de una iteración RandomX V1.
+// NOVA v0.78 — Finalización de una iteración RandomX V1.
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct IterationMemoryState {
@@ -369,7 +369,7 @@ mod memory_width_tests {
     }
 }
 
-// DEEPHASH v0.80 — Integración de una iteración RandomX V1.
+// NOVA v0.80 — Integración de una iteración RandomX V1.
 
 fn execute_iteration_with_rounding_v1<F>(
     program: &crate::vm::program::VmProgram,
@@ -390,7 +390,7 @@ where
 {
     let addresses = load_iteration_state(registers, scratchpad, config, address_seeds);
 
-    if std::env::var("DEEPHASH_TRACE").as_deref() == Ok("1") {
+    if std::env::var("NOVA_TRACE").as_deref() == Ok("1") {
         static PRE_COUNT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 
         if PRE_COUNT.fetch_add(1, std::sync::atomic::Ordering::Relaxed) == 0 {
@@ -424,7 +424,7 @@ where
         )?
     };
 
-    if std::env::var("DEEPHASH_TRACE").as_deref() == Ok("1") {
+    if std::env::var("NOVA_TRACE").as_deref() == Ok("1") {
         static TRACE_COUNT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 
         if TRACE_COUNT.fetch_add(1, std::sync::atomic::Ordering::Relaxed) == 0 {
@@ -563,7 +563,7 @@ mod iteration_integration_tests {
     }
 }
 
-// DEEPHASH v0.81 — Bucle de iteraciones RandomX V1.
+// NOVA v0.81 — Bucle de iteraciones RandomX V1.
 
 pub const RANDOMX_V1_ITERATIONS: usize = 2048;
 

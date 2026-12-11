@@ -393,7 +393,7 @@ mod official_generation_tests {
         let actual = generate_superscalar(&mut generator).expect("No se pudo generar el programa");
 
         println!(
-            "\nRandomX: {} instrucciones | DEEPHASH: {} instrucciones",
+            "\nRandomX: {} instrucciones | NOVA: {} instrucciones",
             expected.len(),
             actual.instructions.len()
         );
@@ -404,7 +404,7 @@ mod official_generation_tests {
             if expected[index] != actual.instructions[index] {
                 println!("\nPRIMERA DIFERENCIA: instrucción {index}");
                 println!("OFICIAL : {:?}", expected[index]);
-                println!("DEEPHASH: {:?}", actual.instructions[index]);
+                println!("NOVA: {:?}", actual.instructions[index]);
 
                 let start = index.saturating_sub(3);
                 let end = (index + 4).min(common);

@@ -90,7 +90,7 @@ mod tests {
 
         let hex: String = digest.iter().map(|byte| format!("{byte:02x}")).collect();
 
-        println!("DEEPHASH RandomX: {hex}");
+        println!("NOVA RandomX: {hex}");
         assert_eq!(
             hex,
             "639183aae1bf4c9a35884cb46b09cad9175f04efd7684e7262a0ac1c2f0b4e3f"

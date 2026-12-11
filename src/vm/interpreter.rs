@@ -134,7 +134,7 @@ pub(crate) fn execute_compiled_program_prevalidated(
 
     // V5.6: telemetría opcional del motor híbrido.
     let coverage_enabled =
-        jit.is_some() && std::env::var("DEEPHASH_JIT_COVERAGE").as_deref() == Ok("1");
+        jit.is_some() && std::env::var("NOVA_JIT_COVERAGE").as_deref() == Ok("1");
 
     let mut jit_instructions = 0usize;
     let mut interpreted_instructions = 0usize;

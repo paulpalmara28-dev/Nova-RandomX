@@ -7,7 +7,7 @@ a question could not be resolved, it is listed as open rather than assumed.
 ## Derived from RandomX (BSD-3-Clause)
 
 The RandomX project by tevador and contributors defines the algorithm this crate
-implements. The following are **not** original to DEEPHASH:
+implements. The following are **not** original to NOVA:
 
 - The RandomX v1 algorithm, its specification and its design rationale.
 - All constants: Argon2d parameters, cache and dataset sizes, program counts,
@@ -25,7 +25,7 @@ implementation. It is a reimplementation written in Rust and validated against t
 reference through differential testing. No line-by-line provenance audit of every
 function against the C++ source has been performed, and one is not claimed.
 
-## Original to DEEPHASH
+## Original to NOVA
 
 - The Rust source text in `src/` (59 files).
 - The library API in `src/api.rs`.
@@ -76,6 +76,14 @@ No dependency is used that requires a C or C++ toolchain at build time.
    the output of a tool run. A redistribution should run one.
 3. **No third-party code review.** Nothing here has been reviewed by an
    independent party.
+
+## Renaming note
+
+Several tests use the byte string `"DEEPHASH"` as a key or seed, because the
+reference vectors under `tests/vectors/` were generated with exactly that string.
+It is **data, not an identifier**: renaming it changes the hash inputs and the
+tests fail. If you rename the project, leave those literals alone, or regenerate
+the vectors from the reference implementation.
 
 ## If you fork this
 

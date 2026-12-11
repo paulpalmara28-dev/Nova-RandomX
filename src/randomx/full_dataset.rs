@@ -19,7 +19,7 @@ fn reserve_lines(count: usize) -> Result<Vec<[u64; 8]>, std::collections::TryRes
     Ok(lines)
 }
 fn alignment_requested() -> Result<bool, String> {
-    alignment_setting(std::env::var("DEEPHASH_DATASET_ALIGN64"))
+    alignment_setting(std::env::var("NOVA_DATASET_ALIGN64"))
 }
 
 fn alignment_setting(value: Result<String, std::env::VarError>) -> Result<bool, String> {
@@ -27,18 +27,18 @@ fn alignment_setting(value: Result<String, std::env::VarError>) -> Result<bool, 
         Err(std::env::VarError::NotPresent) => Ok(true),
         Ok(v) if v == "0" => Ok(false),
         Ok(v) if v == "1" => Ok(true),
-        Ok(v) => Err(format!("DEEPHASH_DATASET_ALIGN64 debe ser 0 o 1, no {v}")),
+        Ok(v) => Err(format!("NOVA_DATASET_ALIGN64 debe ser 0 o 1, no {v}")),
         Err(e) => Err(e.to_string()),
     }
 }
 
 fn huge_pages_requested() -> Result<bool, String> {
-    match std::env::var("DEEPHASH_HUGEPAGES") {
+    match std::env::var("NOVA_HUGEPAGES") {
         Err(std::env::VarError::NotPresent) => Ok(false),
         Ok(value) if value == "0" => Ok(false),
         Ok(value) if value == "1" => Ok(true),
-        Ok(value) => Err(format!("DEEPHASH_HUGEPAGES debe ser 0 o 1, no {value}")),
-        Err(error) => Err(format!("No se pudo leer DEEPHASH_HUGEPAGES: {error}")),
+        Ok(value) => Err(format!("NOVA_HUGEPAGES debe ser 0 o 1, no {value}")),
+        Err(error) => Err(format!("No se pudo leer NOVA_HUGEPAGES: {error}")),
     }
 }
 
@@ -76,7 +76,7 @@ fn advise_huge_pages<T>(allocation: &mut Vec<T>, count: usize) -> Result<(), Str
 
 #[cfg(not(target_os = "linux"))]
 fn advise_huge_pages<T>(_: &mut Vec<T>, _: usize) -> Result<(), String> {
-    Err("DEEPHASH_HUGEPAGES solo está disponible en Linux".into())
+    Err("NOVA_HUGEPAGES solo está disponible en Linux".into())
 }
 
 impl FullDatasetV1 {
@@ -140,7 +140,7 @@ impl FullDatasetV1 {
         }
         let huge_pages = huge_pages_requested()?;
         if huge_pages && count != DATASET_TOTAL_ITEMS {
-            return Err("DEEPHASH_HUGEPAGES requiere el dataset completo de RandomX V1".into());
+            return Err("NOVA_HUGEPAGES requiere el dataset completo de RandomX V1".into());
         }
 
         let mut dataset = Self::allocate(count, requested, huge_pages, aligned_reserve)?;

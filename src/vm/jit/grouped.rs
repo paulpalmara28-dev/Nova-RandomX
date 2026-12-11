@@ -5,9 +5,9 @@ use cranelift_module::{FuncId, Linkage, Module};
 use crate::vm::instruction::VmInstruction;
 use crate::vm::opcodes::{VmOpcode, decode_opcode};
 
-use super::{DeephashJit, integer, memory};
+use super::{NovaJit, integer, memory};
 
-impl DeephashJit {
+impl NovaJit {
     pub fn compile_grouped_sequence(
         &mut self,
         groups: &[Vec<VmInstruction>],
@@ -60,7 +60,7 @@ impl DeephashJit {
 
             // V7.2: permitir comparar el despachador anterior con el binario.
             // LINEAR conserva la ruta original para benchmarks A/B.
-            let dispatch_mode = std::env::var("DEEPHASH_JIT_DISPATCH")
+            let dispatch_mode = std::env::var("NOVA_JIT_DISPATCH")
                 .unwrap_or_else(|_| "linear".to_string());
             match dispatch_mode.as_str() {
                 "linear" => {
@@ -116,7 +116,7 @@ impl DeephashJit {
                         }
                     }
                 }
-                other => return Err(format!("DEEPHASH_JIT_DISPATCH no válido: {other}")),
+                other => return Err(format!("NOVA_JIT_DISPATCH no válido: {other}")),
             }
 
             for (index, group) in groups.iter().enumerate() {
@@ -159,7 +159,7 @@ impl DeephashJit {
         let ir_ms = ir_start.elapsed().as_secs_f64() * 1000.0;
         let native_start = std::time::Instant::now();
 
-        let name = format!("deephash_jit_grouped_{}", self.next_function_id);
+        let name = format!("nova_jit_grouped_{}", self.next_function_id);
         self.next_function_id += 1;
 
         let id = self
@@ -172,7 +172,7 @@ impl DeephashJit {
             .map_err(|e| e.to_string())?;
 
         let native_ms = native_start.elapsed().as_secs_f64() * 1000.0;
-        if std::env::var("DEEPHASH_JIT_PROFILE").as_deref() == Ok("1") {
+        if std::env::var("NOVA_JIT_PROFILE").as_deref() == Ok("1") {
             eprintln!(
                 "JIT_GROUP_DETAIL groups={} ir_ms={:.3} native_ms={:.3}",
                 groups.len(), ir_ms, native_ms

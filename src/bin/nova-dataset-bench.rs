@@ -24,7 +24,7 @@ fn main() -> Result<(), String> {
         return Err("Cantidad fuera de rango".into());
     }
 
-    println!("===== DEEPHASH DATASET BENCHMARK =====");
+    println!("===== NOVA DATASET BENCHMARK =====");
     println!("Líneas solicitadas: {count}");
 
     let start = Instant::now();

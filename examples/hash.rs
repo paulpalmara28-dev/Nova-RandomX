@@ -1,4 +1,4 @@
-//! Ejemplo mínimo de integración de DEEPHASH como biblioteca.
+//! Ejemplo mínimo de integración de NOVA como biblioteca.
 //!
 //! Ejecutar con:
 //!
@@ -9,7 +9,7 @@
 //! El ejemplo genera el dataset completo (~2,18 GB). Use `Engine::light` si
 //! necesita menos memoria.
 
-use deephash::{Engine, Mode};
+use nova::{Engine, Mode};
 
 fn hex(digest: &[u8]) -> String {
     digest.iter().map(|b| format!("{b:02x}")).collect()
