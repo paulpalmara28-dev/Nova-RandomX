@@ -1,0 +1,29 @@
+[package]
+name = "deephash"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Motor RandomX v1 de proof-of-work en Rust puro, sin dependencias de C/C++"
+license = "BSD-3-Clause"
+readme = "README.md"
+keywords = ["randomx", "proof-of-work", "monero", "pow", "cpu"]
+categories = ["cryptography", "algorithms"]
+
+[dependencies]
+cranelift-codegen = "0.137.1"
+cranelift-frontend = "0.137.1"
+cranelift-jit = "0.137.1"
+cranelift-module = "0.137.1"
+sha2 = "0.11.1"
+
+[target.'cfg(unix)'.dependencies]
+memmap2 = "0.9.12"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2.191"
+
+# Perfil de release sin cambios respecto al compilador por defecto: los
+# benchmarks de referencia se tomaron con esta configuración y con
+# `-C target-cpu=native` en RUSTFLAGS.
+[profile.release]
+opt-level = 3

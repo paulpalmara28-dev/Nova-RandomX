@@ -1,0 +1,44 @@
+DEEPHASH
+========
+
+This product includes software and designs derived from RandomX.
+
+RandomX
+-------
+Copyright (c) 2018-2026, tevador <tevador@gmail.com>
+Copyright (c) 2019-2026, SChernykh
+Copyright (c) 2019-2026, The Monero Project
+
+Licensed under the BSD 3-Clause License. The original project is available at
+https://github.com/tevador/RandomX
+
+DEEPHASH is an independent implementation of the RandomX v1 algorithm written
+in Rust. It reproduces the algorithm and its reference test vectors, but it does
+not contain source code copied verbatim from the C++ reference implementation.
+The algorithm specification, test vectors, constants and the overall design are
+derived from the RandomX project and remain subject to the attribution above.
+
+Third-party Rust dependencies are used under their own licenses:
+
+  cranelift-codegen, cranelift-frontend, cranelift-jit, cranelift-module
+      Apache-2.0 WITH LLVM-exception
+  sha2
+      Apache-2.0 OR MIT
+  memmap2 (Unix only)
+      Apache-2.0 OR MIT
+  libc (Linux only)
+      Apache-2.0 OR MIT
+
+See Cargo.lock for the full dependency tree and exact versions.
+
+Provenance of authorship
+------------------------
+The code in this repository was produced under human direction with heavy
+assistance from large language models. The human contributor defined the
+requirements, directed the work, and commissioned the validation campaign; the
+model generated the bulk of the source text. This note exists so that anyone
+evaluating or reusing this code knows exactly what they are looking at.
+
+The performance and correctness figures published in README.md and
+BENCHMARKS.md are the results of measurements that were actually executed, and
+the documents state which claims are verified and which are not.

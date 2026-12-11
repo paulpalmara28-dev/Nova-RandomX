@@ -1,0 +1,11 @@
+/target
+**/*.rs.bk
+*.pdb
+*.exe
+*.dll
+*.lib
+*.o
+*.obj
+*.bin
+tests/reference_cpp/generate_vm_reference
+.DS_Store
