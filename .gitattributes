@@ -1,0 +1,13 @@
+# Normalise source and docs to LF so builds are identical across platforms.
+* text=auto eol=lf
+
+*.rs    text eol=lf
+*.toml  text eol=lf
+*.md    text eol=lf
+*.yml   text eol=lf
+*.lock  text eol=lf
+
+# Test vectors are byte-exact data. Never convert their line endings: a stray
+# CR would change what the parsers read and make a clean clone fail.
+tests/vectors/**  -text
+tests/fixtures/** -text
